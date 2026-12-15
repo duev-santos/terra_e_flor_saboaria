@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra & Flor Botânica | Saboaria Artesanal & Cosméticos Naturais</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+
+    <!-- Estilos da aplicação -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body class="min-h-screen flex flex-col selection:bg-moss selection:text-sand-100">
+
+    <!-- Barra Superior Informativa -->
+    <div class="bg-moss text-sand-100 text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2.5 px-4 text-center font-medium">
+        Produção artesanal em pequenos lotes • 100% livre de parabenos, sulfatos e testes em animais
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header class="sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-espresso/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                
+                <!-- Botão Menu Mobile -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-full text-espresso hover:bg-sand-200 transition-colors" aria-label="Abrir menu">
+                        <i data-lucide="menu" class="w-6 h-6 stroke-[1.5]"></i>
+                    </button>
+                </div>
+
+                <!-- Navegação Esquerda (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-8 text-xs tracking-[0.15em] uppercase font-medium">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link py-1 border-b border-transparent hover:text-clay transition-colors">Início</button>
+                    <button onclick="navigateTo('produtos')" data-nav="produtos" class="nav-link py-1 border-b border-transparent hover:text-clay transition-colors">Produtos</button>
+                    <button onclick="navigateTo('ingredientes')" data-nav="ingredientes" class="nav-link py-1 border-b border-transparent hover:text-clay transition-colors">Ingredientes</button>
+                </nav>
+
+                <!-- Logo Central (Inspiração Lumière & Moss & Mellow) -->
+                <div class="flex-shrink-0 text-center">
+                    <button onclick="navigateTo('home')" class="group inline-flex flex-col items-center focus:outline-none">
+                        <!-- Ramo Botânico Minimalista SVG -->
+                        <svg class="w-7 h-5 text-moss mb-1 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                            <path d="M20 22V4" stroke-linecap="round"/>
+                            <path d="M20 16C14 16 10 12 10 8C15 8 19 11 20 16Z" stroke-linejoin="round"/>
+                            <path d="M20 13C26 13 30 9 30 5C25 5 21 8 20 13Z" stroke-linejoin="round"/>
+                            <path d="M20 9C16 9 13 6 13 3C16 3 19 5 20 9Z" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="font-serif text-2xl sm:text-3xl tracking-[0.14em] uppercase font-semibold text-espresso leading-none">
+                            Terra & Flor
+                        </span>
+                        <span class="text-[9px] sm:text-[10px] tracking-[0.32em] uppercase text-espresso-muted mt-1 font-medium">
+                            Botânica Artesanal
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Navegação Direita + Sacola -->
+                <div class="flex items-center space-x-4 sm:space-x-8">
+                    <nav class="hidden lg:flex items-center space-x-8 text-xs tracking-[0.15em] uppercase font-medium">
+                        <button onclick="navigateTo('sobre')" data-nav="sobre" class="nav-link py-1 border-b border-transparent hover:text-clay transition-colors">Quem Somos</button>
+                        <button onclick="navigateTo('contato')" data-nav="contato" class="nav-link py-1 border-b border-transparent hover:text-clay transition-colors">Encomendas</button>
+                    </nav>
+
+                    <!-- Botão da Sacola -->
+                    <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-sand-200/80 hover:bg-moss hover:text-sand-100 text-espresso transition-all duration-300 group" aria-label="Abrir sacola">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[1.6]"></i>
+                        <span class="hidden sm:inline text-xs tracking-[0.12em] uppercase font-medium">Sacola</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-semibold rounded-full bg-clay text-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-sand-100 border-b border-espresso/10 px-6 py-6 space-y-4">
+            <div class="flex flex-col space-y-3 text-sm tracking-[0.14em] uppercase font-medium">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 border-b border-espresso/5 hover:text-clay">Início</button>
+                <button onclick="navigateTo('produtos'); toggleMobileMenu()" class="text-left py-2 border-b border-espresso/5 hover:text-clay">Catálogo de Produtos</button>
+                <button onclick="navigateTo('ingredientes'); toggleMobileMenu()" class="text-left py-2 border-b border-espresso/5 hover:text-clay">Ingredientes Naturais</button>
+                <button onclick="navigateTo('sobre'); toggleMobileMenu()" class="text-left py-2 border-b border-espresso/5 hover:text-clay">Quem Somos</button>
+                <button onclick="navigateTo('contato'); toggleMobileMenu()" class="text-left py-2 text-clay font-semibold">Contato & Encomendas</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal Dinâmico (SPA) -->
+    <main id="app-content" class="flex-grow"></main>
+
+    <!-- Rodapé Editorial -->
+    <footer class="bg-sand-200 border-t border-espresso/10 text-espresso mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                
+                <!-- Coluna Marca -->
+                <div class="space-y-4">
+                    <div class="inline-flex flex-col">
+                        <span class="font-serif text-2xl tracking-[0.14em] uppercase font-semibold text-espresso">Terra & Flor</span>
+                        <span class="text-[10px] tracking-[0.28em] uppercase text-espresso-muted">Botânica Artesanal</span>
+                    </div>
+                    <p class="text-sm text-espresso-muted leading-relaxed">
+                        Cosméticos sólidos e líquidos formulados lentamente pelo método de saponificação a frio, respeitando o tempo da natureza e o equilíbrio da sua pele.
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="#contato" onclick="event.preventDefault(); navigateTo('contato')" class="w-9 h-9 rounded-full border border-espresso/20 flex items-center justify-center hover:bg-moss hover:text-sand-100 hover:border-moss transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4 stroke-[1.5]"></i>
+                        </a>
+                        <a href="#contato" onclick="event.preventDefault(); navigateTo('contato')" class="w-9 h-9 rounded-full border border-espresso/20 flex items-center justify-center hover:bg-moss hover:text-sand-100 hover:border-moss transition-colors" aria-label="WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4 stroke-[1.5]"></i>
+                        </a>
+                        <a href="#contato" onclick="event.preventDefault(); navigateTo('contato')" class="w-9 h-9 rounded-full border border-espresso/20 flex items-center justify-center hover:bg-moss hover:text-sand-100 hover:border-moss transition-colors" aria-label="E-mail">
+                            <i data-lucide="mail" class="w-4 h-4 stroke-[1.5]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Navegação -->
+                <div>
+                    <h4 class="text-xs tracking-[0.18em] uppercase font-semibold text-espresso mb-4">Explorar</h4>
+                    <ul class="space-y-2.5 text-sm text-espresso-muted">
+                        <li><button onclick="navigateTo('home')" class="hover:text-clay transition-colors">Início</button></li>
+                        <li><button onclick="navigateTo('produtos')" class="hover:text-clay transition-colors">Todos os Produtos</button></li>
+                        <li><button onclick="navigateTo('ingredientes')" class="hover:text-clay transition-colors">Nossos Ingredientes</button></li>
+                        <li><button onclick="navigateTo('sobre')" class="hover:text-clay transition-colors">Quem Somos</button></li>
+                        <li><button onclick="navigateTo('contato')" class="hover:text-clay transition-colors">Encomendas & Eventos</button></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Categorias -->
+                <div>
+                    <h4 class="text-xs tracking-[0.18em] uppercase font-semibold text-espresso mb-4">Categorias</h4>
+                    <ul class="space-y-2.5 text-sm text-espresso-muted">
+                        <li><button onclick="openCatalogWithFilter('sabonetes')" class="hover:text-clay transition-colors">Sabonetes em Barra & Líquidos</button></li>
+                        <li><button onclick="openCatalogWithFilter('oleos')" class="hover:text-clay transition-colors">Óleos Corporais Botânicos</button></li>
+                        <li><button onclick="openCatalogWithFilter('kits')" class="hover:text-clay transition-colors">Kits & Presentes</button></li>
+                        <li><button onclick="openCatalogWithFilter('acessorios')" class="hover:text-clay transition-colors">Acessórios para Banho</button></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Ateliê -->
+                <div>
+                    <h4 class="text-xs tracking-[0.18em] uppercase font-semibold text-espresso mb-4">Ateliê & Atendimento</h4>
+                    <ul class="space-y-3 text-sm text-espresso-muted">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-clay shrink-0 mt-0.5 stroke-[1.6]"></i>
+                            <span>Vila Madalena, São Paulo — SP<br><span class="text-xs text-espresso-subtle">Produção artesanal sob encomenda e pronta entrega</span></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-clay shrink-0 stroke-[1.6]"></i>
+                            <span>Seg a Sex, das 09h às 18h</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-clay shrink-0 stroke-[1.6]"></i>
+                            <span>(11) 98452-3190</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-espresso/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-subtle">
+                <p>© 2025 Terra & Flor Botânica Artesanal. Marca conceitual</p>
+                <p>Feito à mão com óleos vegetais puros • Embalagens biodegradáveis</p>
+                <p>Site desenvolvido por Duanny Santos</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer Lateral da Sacola -->
+    <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-espresso/40 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-sand-50 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-espresso/10">
+        <!-- Topo Sacola -->
+        <div class="px-6 py-5 bg-sand-100 border-b border-espresso/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-moss stroke-[1.6]"></i>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Sua Sacola</h3>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-sand-200 text-espresso transition-colors" aria-label="Fechar sacola">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Itens -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Rodapé Sacola -->
+        <div id="cart-footer" class="p-6 bg-sand-100 border-t border-espresso/10 space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-espresso-muted uppercase tracking-wider text-xs">Subtotal Estimado</span>
+                <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-espresso">R$ 0,00</span>
+            </div>
+            <p class="text-xs text-espresso-subtle">
+                Ao finalizar, levaremos sua seleção diretamente para o formulário de encomenda para combinar entrega ou retirada.
+            </p>
+            <button onclick="checkoutFromCart()" class="w-full py-3.5 px-6 rounded-xl bg-moss hover:bg-moss-dark text-sand-100 text-xs tracking-[0.16em] uppercase font-semibold transition-all flex items-center justify-center gap-2 shadow-sm">
+                <span>Finalizar Encomenda</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-espresso text-sand-100 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-sand-100/10">
+            <div class="w-7 h-7 rounded-full bg-moss flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4 text-sand-100"></i>
+            </div>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript da Aplicação -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+body {
+    background-color: #F6F2EC;
+    color: #2C241E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.oil-product-image-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oil-product-image {
+    width: 100%;
+    height: 100%;
+}
+
+/* Animação suave de entrada de página */
+.page-fade {
+    animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Rotação lenta do selo artesanal */
+.spin-slow {
+    animation: spinSlow 24s linear infinite;
+}
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F6F2EC;
+}
+::-webkit-scrollbar-thumb {
+    background: #D4C9BA;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #A65A38;
+}
